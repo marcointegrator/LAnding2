@@ -324,18 +324,6 @@ footer {
   font-size: 14px; color: var(--muted); text-align: center;
 }
 
-/* ---------- barra fissa in basso ---------- */
-.dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  background: rgba(4, 9, 10, 0.94);
-  border-top: 1px solid var(--border);
-  transform: translateY(110%);
-  transition: transform 0.35s var(--ease);
-}
-.dock.show { transform: none; }
-.dock .call { max-width: var(--col); margin: 0 auto; min-height: 56px; }
-
 .nowrap { white-space: nowrap; }
 
 /* ---------- telefoni stretti (iPhone SE e simili) ---------- */
@@ -380,10 +368,6 @@ footer {
   92% { transform: rotate(-5deg); } 95% { transform: rotate(0); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .dock { transition: none; }
-}
 </style>
 </head>
 <body>
@@ -519,13 +503,6 @@ footer {
   <div class="wrap">Ponteo AI · Marco Pontone · Roma<span id="piva"></span></div>
 </footer>
 
-<div class="dock" id="dock" inert>
-  <a class="call" data-tel href="#">
-    <span class="call-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-    <span class="call-tx"><span class="call-main">Chiama ora</span><span class="call-num" data-phone></span></span>
-  </a>
-</div>
-
 <script>
 /* =====================================================================
    CONFIGURAZIONE: tutto quello che cambi a mano sta qui.
@@ -605,27 +582,6 @@ const CONFIG = {
     $("#pilot-text").textContent = "Puoi comunque chiamare la segretaria e sentire come funziona. Se ti interessa, lascia a lei il tuo nome e ti ricontattiamo.";
     $("#pilot-call .call-main").textContent = "Chiama e prova la segretaria";
     labelCalls();
-  }
-
-
-
-  /* ---------- pulsante fisso in basso ---------- */
-  var dock = $("#dock"), heroCall = $("#hero-call"), finale = $("#finale");
-  if ("IntersectionObserver" in window) {
-    var heroGone = false, finalNear = false;
-    var update = function () {
-      var show = heroGone && !finalNear;
-      dock.classList.toggle("show", show);
-      if (show) dock.removeAttribute("inert"); else dock.setAttribute("inert", "");
-    };
-    new IntersectionObserver(function (e) {
-      heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-      update();
-    }).observe(heroCall);
-    new IntersectionObserver(function (e) {
-      finalNear = e[0].isIntersecting || e[0].boundingClientRect.top < 0;
-      update();
-    }).observe(finale);
   }
 })();
 </script>
