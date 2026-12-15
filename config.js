@@ -1,7 +1,7 @@
 // Generato da render.mjs a partire da index.html. Non modificarlo: cambia CONFIG in index.html.
 window.CONFIG = {
-  "PHONE_TEL": "+390698237167",
-  "PHONE_DISPLAY": "06 9823 7167",
+  "PHONE_TEL": "+393489008528",
+  "PHONE_DISPLAY": "348 900 8528",
   "SPOTS_TOTAL": 3,
   "SPOTS_LEFT": 3,
   "SITE_URL": "https://example.com",
