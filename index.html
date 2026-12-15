@@ -197,42 +197,6 @@ h2 { font-size: clamp(31px, 8.6vw, 42px); line-height: 1.06; }
 .hero .call { margin-top: 14px; }
 .micro { margin: 12px auto 0; max-width: 30em; text-align: center; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
 
-/* ---------- card chiamata in corso ---------- */
-.callcard {
-  margin-top: 40px;
-  background: linear-gradient(180deg, rgba(23, 38, 37, 0.9), rgba(12, 22, 22, 0.92));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 16px 14px;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
-}
-.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 12px/1 var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
-.cc-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.cc-tag { color: var(--muted); white-space: nowrap; }
-@media (max-width: 400px) { .cc-tag { display: none; } }
-.wave {
-  display: flex; align-items: center; justify-content: space-between; gap: 2px;
-  height: 84px; margin: 18px 0 14px;
-}
-.wave i {
-  flex: 1 1 0; max-width: 5px; min-width: 2px;
-  height: calc(var(--h) * 100%);
-  border-radius: 2px;
-  background: var(--teal);
-  opacity: var(--o, 1);
-  transform-origin: 50% 50%;
-}
-.cc-bottom { display: flex; align-items: center; gap: 14px; }
-.cc-times { flex: 1; display: flex; justify-content: space-between; font: 500 11.5px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.cc-btn {
-  display: grid; place-items: center; flex: none;
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--teal); color: var(--ink-on-teal);
-  box-shadow: 0 0 22px -4px var(--teal-glow);
-  transition: transform 0.15s var(--ease);
-}
-.cc-btn:active { transform: scale(0.94); }
-.cc-btn svg { width: 20px; height: 20px; }
 
 /* ---------- sezioni ---------- */
 section { position: relative; padding: 76px 0; }
@@ -398,7 +362,6 @@ footer {
   .tdot::after { animation: ping 2.4s var(--ease) infinite; }
   .call::after { animation: ring 2.5s var(--ease) infinite; }
   .call-ic svg { animation: buzz 4s ease-in-out infinite; transform-origin: 50% 60%; }
-  .wave i { animation: talk var(--t, 1.6s) ease-in-out infinite; animation-delay: var(--d, 0s); }
 
   @supports (animation-timeline: view()) {
     .reveal {
@@ -416,7 +379,6 @@ footer {
   86% { transform: rotate(-11deg); } 89% { transform: rotate(9deg); }
   92% { transform: rotate(-5deg); } 95% { transform: rotate(0); }
 }
-@keyframes talk { 50% { transform: scaleY(0.45); } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -444,20 +406,6 @@ footer {
       <span class="call-tx"><span class="call-main">Chiama ora e parla con lei</span><span class="call-num" data-phone></span></span>
     </a>
     <p class="micro">Ti risponde la segretaria AI. Mettila alla prova: fai domande, interrompila, cambia idea a metà frase.</p>
-
-    <div class="callcard reveal">
-      <div class="cc-top">
-        <span class="cc-status"><span class="tdot" aria-hidden="true"></span>Chiamata in arrivo · <span data-call-timer>00:42</span></span>
-        <span class="cc-tag">Segretaria AI</span>
-      </div>
-      <div class="wave" data-bars="64" aria-hidden="true"></div>
-      <div class="cc-bottom">
-        <div class="cc-times" aria-hidden="true"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>
-        <a class="cc-btn" data-tel data-label="Chiama la segretaria AI" href="#">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-        </a>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -659,26 +607,7 @@ const CONFIG = {
     labelCalls();
   }
 
-  /* ---------- onda sonora (decorativa) ---------- */
-  $$(".wave").forEach(function (w) {
-    var n = Number(w.getAttribute("data-bars")) || 56, html = "";
-    for (var i = 0; i < n; i++) {
-      var x = i / (n - 1);
-      var env = 0.35 + 0.65 * Math.sin(Math.PI * x);
-      var h = Math.max(0.08, env * (0.3 + 0.7 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37 + 1))));
-      html += '<i style="--h:' + h.toFixed(2) + ";--d:-" + ((i * 0.137) % 1.6).toFixed(2) + "s;--t:" + (1.3 + (i % 5) * 0.12).toFixed(2) + "s" + (x > 0.62 ? ";--o:.38" : "") + '"></i>';
-    }
-    w.innerHTML = html;
-  });
 
-  /* ---------- timer della card "chiamata in arrivo" (decorativo) ---------- */
-  var callEl = $("[data-call-timer]");
-  if (callEl) {
-    var sec = 20 + Math.floor(Math.random() * 101);
-    var showCall = function () { callEl.textContent = pad(Math.floor(sec / 60)) + ":" + pad(sec % 60); };
-    showCall();
-    setInterval(function () { sec++; showCall(); }, 1000);
-  }
 
   /* ---------- pulsante fisso in basso ---------- */
   var dock = $("#dock"), heroCall = $("#hero-call"), finale = $("#finale");
